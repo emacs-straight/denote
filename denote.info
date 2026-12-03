@@ -789,10 +789,10 @@ any of the following:
      note.  Available candidates are those specified in the user option
      ‘denote-known-keywords’.  If the user option
      ‘denote-infer-keywords’ is non-nil, keywords in existing note file
-     names are included in the list of candidates.  The ‘keywords’
-     prompt uses ‘completing-read-multiple’, meaning that it can accept
-     multiple keywords separated by a comma (or whatever the value of
-     ‘crm-separator’ is).
+     names are included in the list of candidates.  Internall, the
+     ‘keywords’ prompt uses the function ‘completing-read-multiple’,
+     meaning that it can accept multiple keywords (*note Input multiple
+     keywords at the minibuffer prompt::).
 
    • ‘file-type’: Prompts with completion for the file type of the new
      note.  Available candidates are those specified in the user option
@@ -859,6 +859,35 @@ permutations:
 ‘denote’ or other relevant commands (advanced users can call it from
 Lisp).  In Lisp usage, the behaviour is always what the caller
 specifies, based on the supplied arguments.
+
+  1. Input multiple keywords at the minibuffer prompt
+
+     Users can input more than one keyword at the relevant prompt by
+     adding a comma or whatever is the default value of the
+     ‘crm-separator’ variable is (*note The denote-prompts option::).
+     As soon as the comma is added, the minibuffer will start a new
+     completion to fill in the next keyword.
+
+     Users of Org mode may be used to input the colon (‘:’) as a
+     separator for tags, such as when invoking the command
+     ‘org-set-tags-command’.  Internally, Org achieves this by binding
+     the ‘crm-separator’ to a specific value, whereas Denote does not
+     touch that variable.
+
+     Users who want Denote to use the colon in addition to the comma can
+     add this to their configuration:
+
+          (define-advice denote-keywords-prompt (:around (&rest args) prot)
+            (let ((crm-separator (propertize "[ \t]*[,:][ \t]*" 'separator "[,:]" 'description "comma or colon separated list")))
+              (apply args)))
+
+     More generally, the occurence of the text ‘[,:]’ in the above
+     snippet can be updated to use the desired characters.  In Emacs
+     Lisp regular expression notation the ‘[abc]’ represents a set of
+     the characters, ‘a’, ‘b’, and ‘c’.
+
+     When in doubt, use the Denote defaults: they are designed to work
+     with Emacs conventions.
 
 
 File: denote.info,  Node: The denote-history-completion-in-prompts option,  Next: The denote-templates option,  Prev: The denote-prompts option,  Up: Standard note creation
@@ -7894,29 +7923,29 @@ Contributions to code or the manual
 Ideas and/or user feedback
      Aaron Jensen, Abin Simon, Aditya Yadav, Alan Schmitt, Aleksandr
      Vityazev, Alex Griffin, Alex Hirschfeld, Alexis Purslane, Alfredo
-     Borrás, Ali Bozorgzadeh, Alp Eren Kose, André Bering, Ashton
-     Wiersdorf, Bhargav Kulkarni, Benjamin Kästner, Claudio Migliorelli,
-     Claudiu Tănăselia, Colin McLear, Cosmin-Octavian C, Damien Cassou,
-     Davi Ramos, Elias Storms, Federico Stilman, Florian, Frédéric
-     Willem Frank Ehmsen, Glenna D., Guo Yong, Hanspeter Gisler Harold
-     Ollivier, Honza Pokorný, IceAsteroid, Jack Baty, Jay Rajput,
-     Jean-Charles Bagneris, Jeff Valk, Jens Östlund, Jeremy Friesen,
-     Jonathan Sahar, Johan Bolmsjö, Jonas Großekathöfer, Jousimies,
-     Juanjo Presa, Julian Hoch, Kai von Fintel, Kaushal Modi, Kevin
-     Izevbigie, Kolmas, Lukas C.  Bossert, M.  Hadi Timachi, Maikol
-     Solis, Mark Olson, Michael Jones, Mirko Hernandez, Morten
-     Kjeldgaard, Niall Dooley, Nick Bell, Nicola Gnecco, Oliver Epper,
-     Paul van Gelder, Peter Prevos, Peter Smith, Riccardo Giannitrapani,
-     Rory Molinari, Samuel W.  Flint, Sergio Rey, Suhail Singh, Shreyas
-     Ragavan, Stefan Thesing, Summer Emacs, Sven Seebeck, Taoufik, TJ
-     Stankus, Vick (VicZz), Viktor Haag, Vineet C.  Kulkarni, Wade
-     Mealing, Wilf, Yi Liu, Ypot, 82Kang, atanasj, azegas, babusri,
-     bdillahu, coherentstate, doolio, duli, drcxd, elge70, elliottw,
-     fingerknight, GuutBoy, hayata, hpgisler, hyperfocus1337,johkneisl,
-     jtpavlock, juh, leafarbelm, mentalisttraceur, mjkalyan, o-rxw,
-     oatmealm, potchie-maker, Pratik-Mishra-4979, pRot0ta1p, rbenit68,
-     relict007, sarcom-sar, sienic, skissue, sundar bp, wuzhihao,
-     yetanotherfossman, zadca123
+     Borrás, Ali Bozorgzadeh, Alp Eren Kose, André Bering, Ashish
+     Panigrahi, Ashton Wiersdorf, Bhargav Kulkarni, Benjamin Kästner,
+     Claudio Migliorelli, Claudiu Tănăselia, Colin McLear,
+     Cosmin-Octavian C, Damien Cassou, Davi Ramos, Elias Storms,
+     Federico Stilman, Florian, Frédéric Willem Frank Ehmsen, Glenna D.,
+     Guo Yong, Hanspeter Gisler Harold Ollivier, Honza Pokorný,
+     IceAsteroid, Jack Baty, Jay Rajput, Jean-Charles Bagneris, Jeff
+     Valk, Jens Östlund, Jeremy Friesen, Jonathan Sahar, Johan Bolmsjö,
+     Jonas Großekathöfer, Jousimies, Juanjo Presa, Julian Hoch, Kai von
+     Fintel, Kaushal Modi, Kevin Izevbigie, Kolmas, Lukas C.  Bossert,
+     M.  Hadi Timachi, Maikol Solis, Mark Olson, Michael Jones, Mirko
+     Hernandez, Morten Kjeldgaard, Niall Dooley, Nick Bell, Nicola
+     Gnecco, Oliver Epper, Paul van Gelder, Peter Prevos, Peter Smith,
+     Riccardo Giannitrapani, Rory Molinari, Samuel W.  Flint, Sergio
+     Rey, Suhail Singh, Shreyas Ragavan, Stefan Thesing, Summer Emacs,
+     Sven Seebeck, Taoufik, TJ Stankus, Vick (VicZz), Viktor Haag,
+     Vineet C.  Kulkarni, Wade Mealing, Wilf, Yi Liu, Ypot, 82Kang,
+     atanasj, azegas, babusri, bdillahu, coherentstate, doolio, duli,
+     drcxd, elge70, elliottw, fingerknight, GuutBoy, hayata, hpgisler,
+     hyperfocus1337,johkneisl, jtpavlock, juh, leafarbelm,
+     mentalisttraceur, mjkalyan, o-rxw, oatmealm, potchie-maker,
+     Pratik-Mishra-4979, pRot0ta1p, rbenit68, relict007, sarcom-sar,
+     sienic, skissue, sundar bp, wuzhihao, yetanotherfossman, zadca123
 
    Special thanks to Peter Povinec who helped refine the file-naming
 scheme, which is the cornerstone of this project.
@@ -8942,172 +8971,173 @@ Node: Points of entry25650
 Node: Standard note creation27083
 Node: The denote-directory option29552
 Node: The denote-prompts option31108
-Node: The denote-history-completion-in-prompts option35655
-Node: The denote-templates option37382
-Node: Convenience commands for note creation40838
-Ref: Write your own convenience commands44892
-Node: The denote-save-buffers option49283
-Node: The denote-kill-buffers option49914
-Node: The denote-date-prompt-use-org-read-date option51303
-Node: Create note using Org capture52050
-Node: Create note with specific prompts using Org capture54944
-Node: Create note with specific values using Org capture59065
-Node: Create a note with the region's contents62336
-Node: A custom denote-region that references the source64379
-Node: Open an existing note or create it if missing67189
-Node: Maintain separate directory silos for notes69618
-Node: Make Org export work with silos74617
-Node: Exclude certain files from file prompts76938
-Node: Exclude certain directories from all operations77825
-Node: Exclude certain keywords from being inferred78918
-Node: Create a controlled vocabulary for keywords79580
-Node: Use Denote commands from the menu bar or context menu81079
-Node: Renaming files82100
-Node: Rename a single file84675
-Node: The denote-rename-confirmations option90575
-Node: Rename a single file based on its front matter92092
-Node: Rename multiple files interactively94323
-Node: Rename multiple files at once by asking only for keywords95573
-Node: Rename multiple files based on their front matter97710
-Node: Rename a file by changing only its file type98770
-Node: Rename a file by changing only its identifier100250
-Node: Rename a file by adding or removing a title interactively100896
-Node: Rename a file by adding or removing keywords interactively102701
-Node: Rename a file by adding or removing a signature interactively104716
-Node: Find duplicate identifiers and put them in a Dired buffer106576
-Node: Faces used by rename commands109301
-Node: The file-naming scheme109802
-Node: Change the order of file name components115402
-Node: Retroactively reorder the components of Denote file names118505
-Node: Sluggification of file name components120344
-Node: User-defined sluggification of file name components122612
-Node: Custom sluggification to remove non-ASCII characters126813
-Node: Custom sluggification to remove diacterics or accented characters128937
-Node: Features of the file-naming scheme for searching or filtering131018
-Node: Define a completely custom identifier scheme132718
-Node: A custom identifier that is a simple incrementing number scheme134972
-Node: A custom identifier that is a simple string given at the prompt each time138971
-Node: A custom identifier to include the day of the week as a capital letter141016
-Node: A custom identifier without the time separator145393
-Node: A custom identifier to encode publisher data147331
-Node: Front matter152741
-Node: Change the front matter format155094
-Node: Regenerate front matter158081
-Node: Linking notes158499
-Node: Add a single direct link using a file name prompt160881
-Node: Add a direct link to a file whose contents include the given query163352
-Node: Add a query link164819
-Node: Insert links to all files matching a query in their file name167071
-Node: Insert links to all files matching a query in their contents169667
-Node: The denote-open-link-function user option170676
-Node: The denote-org-store-link-to-heading user option171504
-Node: Adding direct links to files matching contents174777
-Node: Insert links from marked files in Dired175081
-Node: Link to an existing note or create a new one176698
-Node: The backlinks' buffer180818
-Node: Writing metanotes183807
-Node: Visiting linked files via the minibuffer185533
-Node: Fontify links in non-Org buffers187376
-Node: The denote-link-description-format to format link descriptions188540
-Node: Choose which commands to prompt for191109
-Node: Control the style of the file prompt192038
-Node: Fontification in Dired193089
-Node: Set the prefix of all Denote buffers195813
-Node: Automatically rename Denote file buffers196810
-Node: The denote-rename-buffer-format option198137
-Node: Use Org dynamic blocks200567
-Node: Display filtered and sorted files with denote-sort-dired or denote-dired201777
-Node: Focus the denote-dired buffer with denote-dired-focus204257
-Node: Configure what extra prompts denote-sort-dired issues205322
-Node: Define a sorting function per component207858
-Node: Sort signatures that include Luhmann-style sequences209379
-Node: Use denote-grep to search inside files211988
-Node: Interact with the links buffer213930
-Node: Control the default sort of a query buffer216845
-Node: Minibuffer histories218500
-Node: Packages that extend Denote219207
-Node: Use the denote-data package to speed up certain operations220843
-Node: Use the consult-denote package for enhanced minibuffer interactions221810
-Node: Sequence notes223588
-Node: Use the denote-markdown package to better integrate Markdown with Denote225488
-Node: Use the denote-journal package which was formerly denote-journal-extrasel227022
-Node: Use the denote-silo package which formerly was denote-silo-extrasel228498
-Node: Use the denote-solo package229720
-Node: Use the denote-search package as a search interface230931
-Node: Use the denote-explore package to explore your notes232214
-Node: Use the citar-denote package for bibliography notes233035
-Node: Use the consult-notes package234134
-Node: Use the denote-menu package235972
-Node: Use the denote-review package236973
-Node: Use the denote-zettel-interface package237810
-Node: Use the mir package for incremental reading238818
-Node: Use the denote-journal-capture package240176
-Node: Use the denote-agenda package240980
-Node: Use the denote-project-notes package241717
-Node: Use the denote-regexp package242416
-Node: Use the denote-sections package243620
-Node: Use the denote-wordcloud package244173
-Node: Use the denote-lint package244912
-Node: Use the denote-paperless package245513
-Node: Extending Denote246448
-Node: Find a file in the denote-directory247796
-Node: Define a custom file type to automatically encrypt new notes250942
-Node: Access the data of the latest note253623
-Node: Create a new note in any directory254461
-Node: Find empty notes and put them in a Dired buffer255585
-Node: Automatically rename the note after saving it261477
-Node: Narrow the list of files in Dired262744
-Node: Use dired-virtual-mode for arbitrary file listings265083
-Node: Use Embark to collect minibuffer candidates269183
-Node: Search file contents270482
-Node: Bookmark the directory with the notes272295
-Node: Treat your notes as a project273653
-Node: Use the tree-based file prompt for select commands275143
-Node: Rename files with Denote in the Image Dired thumbnails buffer277190
-Node: Rename files with Denote using dired-preview280709
-Node: Avoid duplicate identifiers when exporting Denote notes283361
-Node: Export Denote notes with Org Mode284679
-Ref: Manually configure Org export285320
-Ref: Automatically store Org exports in another folder286256
-Ref: Org Mode Publishing288828
-Node: Export Denote notes with Markdown289443
-Node: Set up your workflow for daily or weekly meeting notes290112
-Node: For developers or advanced users293945
-Node: Abstractions for a cache or database295710
-Node: Common building blocks for developers or advanced users299900
-Node: Predefined note values for developers or advanced users306654
-Node: File path interface for developers or advanced users309434
-Node: Data retrieval interface for developers or advanced users312837
-Node: Prompt interface for developers or advanced users316705
-Node: Front matter interface for developers or advanced users322366
-Node: Link interface for developers or advanced users329949
-Node: Xref interface for developers or advanced users333044
-Node: Renaming files interface for developers or advanced users334019
-Node: Troubleshoot Denote in a pristine environment337031
-Node: Contributing338706
-Node: Wishlist of what we can do to extend Denote341716
-Node: Publications about Denote343591
-Node: Alternatives to Denote346375
-Node: Alternative implementations and further reading350967
-Node: Frequently Asked Questions352701
-Node: Why develop Denote when PACKAGE already exists?353794
-Node: Why not rely exclusively on Org?355708
-Node: Why care about Unix tools when you use Emacs?357404
-Node: Why many small files instead of few large ones?358739
-Node: Does Denote perform well at scale?360671
-Node: I add TODOs to my notes; will many files slow down the Org agenda?361797
-Node: I want to sort by last modified in Dired why won't Denote let me?363765
-Node: How do you handle the last modified case?364887
-Node: Why are some Org links opening outside Emacs?366448
-Node: Speed up backlinks' or query links' buffer creation?368316
-Node: Why do I get ``Search failed with status 1'' when I search for backlinks?369692
-Node: Why do I get a double #+title in Doom Emacs?370753
-Node: Acknowledgements371474
-Node: GNU Free Documentation License375200
-Node: Indices400357
-Node: Function index400530
-Node: Variable index425791
-Node: Concept index439141
+Ref: Input multiple keywords at the minibuffer prompt35672
+Node: The denote-history-completion-in-prompts option37059
+Node: The denote-templates option38786
+Node: Convenience commands for note creation42242
+Ref: Write your own convenience commands46296
+Node: The denote-save-buffers option50687
+Node: The denote-kill-buffers option51318
+Node: The denote-date-prompt-use-org-read-date option52707
+Node: Create note using Org capture53454
+Node: Create note with specific prompts using Org capture56348
+Node: Create note with specific values using Org capture60469
+Node: Create a note with the region's contents63740
+Node: A custom denote-region that references the source65783
+Node: Open an existing note or create it if missing68593
+Node: Maintain separate directory silos for notes71022
+Node: Make Org export work with silos76021
+Node: Exclude certain files from file prompts78342
+Node: Exclude certain directories from all operations79229
+Node: Exclude certain keywords from being inferred80322
+Node: Create a controlled vocabulary for keywords80984
+Node: Use Denote commands from the menu bar or context menu82483
+Node: Renaming files83504
+Node: Rename a single file86079
+Node: The denote-rename-confirmations option91979
+Node: Rename a single file based on its front matter93496
+Node: Rename multiple files interactively95727
+Node: Rename multiple files at once by asking only for keywords96977
+Node: Rename multiple files based on their front matter99114
+Node: Rename a file by changing only its file type100174
+Node: Rename a file by changing only its identifier101654
+Node: Rename a file by adding or removing a title interactively102300
+Node: Rename a file by adding or removing keywords interactively104105
+Node: Rename a file by adding or removing a signature interactively106120
+Node: Find duplicate identifiers and put them in a Dired buffer107980
+Node: Faces used by rename commands110705
+Node: The file-naming scheme111206
+Node: Change the order of file name components116806
+Node: Retroactively reorder the components of Denote file names119909
+Node: Sluggification of file name components121748
+Node: User-defined sluggification of file name components124016
+Node: Custom sluggification to remove non-ASCII characters128217
+Node: Custom sluggification to remove diacterics or accented characters130341
+Node: Features of the file-naming scheme for searching or filtering132422
+Node: Define a completely custom identifier scheme134122
+Node: A custom identifier that is a simple incrementing number scheme136376
+Node: A custom identifier that is a simple string given at the prompt each time140375
+Node: A custom identifier to include the day of the week as a capital letter142420
+Node: A custom identifier without the time separator146797
+Node: A custom identifier to encode publisher data148735
+Node: Front matter154145
+Node: Change the front matter format156498
+Node: Regenerate front matter159485
+Node: Linking notes159903
+Node: Add a single direct link using a file name prompt162285
+Node: Add a direct link to a file whose contents include the given query164756
+Node: Add a query link166223
+Node: Insert links to all files matching a query in their file name168475
+Node: Insert links to all files matching a query in their contents171071
+Node: The denote-open-link-function user option172080
+Node: The denote-org-store-link-to-heading user option172908
+Node: Adding direct links to files matching contents176181
+Node: Insert links from marked files in Dired176485
+Node: Link to an existing note or create a new one178102
+Node: The backlinks' buffer182222
+Node: Writing metanotes185211
+Node: Visiting linked files via the minibuffer186937
+Node: Fontify links in non-Org buffers188780
+Node: The denote-link-description-format to format link descriptions189944
+Node: Choose which commands to prompt for192513
+Node: Control the style of the file prompt193442
+Node: Fontification in Dired194493
+Node: Set the prefix of all Denote buffers197217
+Node: Automatically rename Denote file buffers198214
+Node: The denote-rename-buffer-format option199541
+Node: Use Org dynamic blocks201971
+Node: Display filtered and sorted files with denote-sort-dired or denote-dired203181
+Node: Focus the denote-dired buffer with denote-dired-focus205661
+Node: Configure what extra prompts denote-sort-dired issues206726
+Node: Define a sorting function per component209262
+Node: Sort signatures that include Luhmann-style sequences210783
+Node: Use denote-grep to search inside files213392
+Node: Interact with the links buffer215334
+Node: Control the default sort of a query buffer218249
+Node: Minibuffer histories219904
+Node: Packages that extend Denote220611
+Node: Use the denote-data package to speed up certain operations222247
+Node: Use the consult-denote package for enhanced minibuffer interactions223214
+Node: Sequence notes224992
+Node: Use the denote-markdown package to better integrate Markdown with Denote226892
+Node: Use the denote-journal package which was formerly denote-journal-extrasel228426
+Node: Use the denote-silo package which formerly was denote-silo-extrasel229902
+Node: Use the denote-solo package231124
+Node: Use the denote-search package as a search interface232335
+Node: Use the denote-explore package to explore your notes233618
+Node: Use the citar-denote package for bibliography notes234439
+Node: Use the consult-notes package235538
+Node: Use the denote-menu package237376
+Node: Use the denote-review package238377
+Node: Use the denote-zettel-interface package239214
+Node: Use the mir package for incremental reading240222
+Node: Use the denote-journal-capture package241580
+Node: Use the denote-agenda package242384
+Node: Use the denote-project-notes package243121
+Node: Use the denote-regexp package243820
+Node: Use the denote-sections package245024
+Node: Use the denote-wordcloud package245577
+Node: Use the denote-lint package246316
+Node: Use the denote-paperless package246917
+Node: Extending Denote247852
+Node: Find a file in the denote-directory249200
+Node: Define a custom file type to automatically encrypt new notes252346
+Node: Access the data of the latest note255027
+Node: Create a new note in any directory255865
+Node: Find empty notes and put them in a Dired buffer256989
+Node: Automatically rename the note after saving it262881
+Node: Narrow the list of files in Dired264148
+Node: Use dired-virtual-mode for arbitrary file listings266487
+Node: Use Embark to collect minibuffer candidates270587
+Node: Search file contents271886
+Node: Bookmark the directory with the notes273699
+Node: Treat your notes as a project275057
+Node: Use the tree-based file prompt for select commands276547
+Node: Rename files with Denote in the Image Dired thumbnails buffer278594
+Node: Rename files with Denote using dired-preview282113
+Node: Avoid duplicate identifiers when exporting Denote notes284765
+Node: Export Denote notes with Org Mode286083
+Ref: Manually configure Org export286724
+Ref: Automatically store Org exports in another folder287660
+Ref: Org Mode Publishing290232
+Node: Export Denote notes with Markdown290847
+Node: Set up your workflow for daily or weekly meeting notes291516
+Node: For developers or advanced users295349
+Node: Abstractions for a cache or database297114
+Node: Common building blocks for developers or advanced users301304
+Node: Predefined note values for developers or advanced users308058
+Node: File path interface for developers or advanced users310838
+Node: Data retrieval interface for developers or advanced users314241
+Node: Prompt interface for developers or advanced users318109
+Node: Front matter interface for developers or advanced users323770
+Node: Link interface for developers or advanced users331353
+Node: Xref interface for developers or advanced users334448
+Node: Renaming files interface for developers or advanced users335423
+Node: Troubleshoot Denote in a pristine environment338435
+Node: Contributing340110
+Node: Wishlist of what we can do to extend Denote343120
+Node: Publications about Denote344995
+Node: Alternatives to Denote347779
+Node: Alternative implementations and further reading352371
+Node: Frequently Asked Questions354105
+Node: Why develop Denote when PACKAGE already exists?355198
+Node: Why not rely exclusively on Org?357112
+Node: Why care about Unix tools when you use Emacs?358808
+Node: Why many small files instead of few large ones?360143
+Node: Does Denote perform well at scale?362075
+Node: I add TODOs to my notes; will many files slow down the Org agenda?363201
+Node: I want to sort by last modified in Dired why won't Denote let me?365169
+Node: How do you handle the last modified case?366291
+Node: Why are some Org links opening outside Emacs?367852
+Node: Speed up backlinks' or query links' buffer creation?369720
+Node: Why do I get ``Search failed with status 1'' when I search for backlinks?371096
+Node: Why do I get a double #+title in Doom Emacs?372157
+Node: Acknowledgements372878
+Node: GNU Free Documentation License376622
+Node: Indices401779
+Node: Function index401952
+Node: Variable index427213
+Node: Concept index440563
 
 End Tag Table
 
