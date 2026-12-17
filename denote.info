@@ -4850,16 +4850,21 @@ File: denote.info,  Node: Use the denote-data package to speed up certain operat
 20.1 Use the ‘denote-data’ package to speed up certain operations
 =================================================================
 
-[ This package is still in development.  ]
+An optional, in-memory cache that can speed up all sorts of Denote
+operations, such as for retrieving backlinks and finding the path to a
+given Denote identifier (*note Abstractions for a cache or database::).
 
-   The ‘denote-data’ package by me (Protesilaos) extends Denote to have
-an optional, in-memory cache (*note Abstractions for a cache or
-database::).  This makes it possible to maintain very large collections
-of files without noticing any performance penalty.  It can also help
-with additional functionality that may be built on top, such as a graph
-view of all notes.
+   Enable ‘denote-data-mode’ and the rest will happen in the background.
+Re-enable the mode if you ever need to rebuild the cache.
 
-   • Package name (GNU ELPA): ‘denote-data’ (⚠️ Coming soon!)
+   If you are happy with your current use of Denote, you do not need
+‘denote-data’.
+
+   This package can open up new possibilities for package developers.
+Its data can be used to display a graph or other visuals, to perform
+‘completion-at-point-functions’, and more.
+
+   • Package name (GNU ELPA): ‘denote-data’
    • Git repository: <https://github.com/protesilaos/denote-data>
    • Backronym: DENOTE ... Data Assiduously Transferred Asynchronously.
 
@@ -9059,87 +9064,87 @@ Node: Control the default sort of a query buffer218306
 Node: Minibuffer histories219961
 Node: Packages that extend Denote220668
 Node: Use the denote-data package to speed up certain operations222304
-Node: Use the consult-denote package for enhanced minibuffer interactions223271
-Node: Sequence notes225049
-Node: Use the denote-markdown package to better integrate Markdown with Denote226949
-Node: Use the denote-journal package which was formerly denote-journal-extrasel228483
-Node: Use the denote-silo package which formerly was denote-silo-extrasel229959
-Node: Use the denote-solo package231181
-Node: Use the denote-search package as a search interface232392
-Node: Use the denote-explore package to explore your notes233675
-Node: Use the citar-denote package for bibliography notes234496
-Node: Use the consult-notes package235595
-Node: Use the denote-menu package237433
-Node: Use the denote-review package238434
-Node: Use the denote-zettel-interface package239271
-Node: Use the mir package for incremental reading240279
-Node: Use the denote-journal-capture package241637
-Node: Use the denote-agenda package242441
-Node: Use the denote-project-notes package243178
-Node: Use the denote-regexp package243877
-Node: Use the denote-sections package245081
-Node: Use the denote-wordcloud package245634
-Node: Use the denote-lint package246373
-Node: Use the denote-paperless package246974
-Node: Extending Denote247909
-Node: Find a file in the denote-directory249257
-Node: Define a custom file type to automatically encrypt new notes252403
-Node: Access the data of the latest note255084
-Node: Create a new note in any directory255922
-Node: Find empty notes and put them in a Dired buffer257046
-Node: Automatically rename the note after saving it262938
-Node: Narrow the list of files in Dired264205
-Node: Use dired-virtual-mode for arbitrary file listings266544
-Node: Use Embark to collect minibuffer candidates270644
-Node: Search file contents271943
-Node: Bookmark the directory with the notes273756
-Node: Treat your notes as a project275114
-Node: Use the tree-based file prompt for select commands276604
-Node: Rename files with Denote in the Image Dired thumbnails buffer278651
-Node: Rename files with Denote using dired-preview282170
-Node: Avoid duplicate identifiers when exporting Denote notes284822
-Node: Export Denote notes with Org Mode286140
-Ref: Manually configure Org export286781
-Ref: Automatically store Org exports in another folder287717
-Ref: Org Mode Publishing290289
-Node: Export Denote notes with Markdown290904
-Node: Set up your workflow for daily or weekly meeting notes291573
-Node: For developers or advanced users295406
-Node: Abstractions for a cache or database297171
-Node: Common building blocks for developers or advanced users301361
-Node: Predefined note values for developers or advanced users308115
-Node: File path interface for developers or advanced users310895
-Node: Data retrieval interface for developers or advanced users314298
-Node: Prompt interface for developers or advanced users318166
-Node: Front matter interface for developers or advanced users323827
-Node: Link interface for developers or advanced users331410
-Node: Xref interface for developers or advanced users334505
-Node: Renaming files interface for developers or advanced users335480
-Node: Troubleshoot Denote in a pristine environment338492
-Node: Contributing340167
-Node: Wishlist of what we can do to extend Denote343177
-Node: Publications about Denote345052
-Node: Alternatives to Denote347836
-Node: Alternative implementations and further reading352428
-Node: Frequently Asked Questions354162
-Node: Why develop Denote when PACKAGE already exists?355255
-Node: Why not rely exclusively on Org?357169
-Node: Why care about Unix tools when you use Emacs?358865
-Node: Why many small files instead of few large ones?360200
-Node: Does Denote perform well at scale?362132
-Node: I add TODOs to my notes; will many files slow down the Org agenda?363258
-Node: I want to sort by last modified in Dired why won't Denote let me?365226
-Node: How do you handle the last modified case?366348
-Node: Why are some Org links opening outside Emacs?367909
-Node: Speed up backlinks' or query links' buffer creation?369777
-Node: Why do I get ``Search failed with status 1'' when I search for backlinks?371153
-Node: Why do I get a double #+title in Doom Emacs?372214
-Node: Acknowledgements372935
-Node: GNU Free Documentation License376698
-Node: Indices401855
-Node: Function index402028
-Node: Variable index427289
-Node: Concept index440639
+Node: Use the consult-denote package for enhanced minibuffer interactions223455
+Node: Sequence notes225233
+Node: Use the denote-markdown package to better integrate Markdown with Denote227133
+Node: Use the denote-journal package which was formerly denote-journal-extrasel228667
+Node: Use the denote-silo package which formerly was denote-silo-extrasel230143
+Node: Use the denote-solo package231365
+Node: Use the denote-search package as a search interface232576
+Node: Use the denote-explore package to explore your notes233859
+Node: Use the citar-denote package for bibliography notes234680
+Node: Use the consult-notes package235779
+Node: Use the denote-menu package237617
+Node: Use the denote-review package238618
+Node: Use the denote-zettel-interface package239455
+Node: Use the mir package for incremental reading240463
+Node: Use the denote-journal-capture package241821
+Node: Use the denote-agenda package242625
+Node: Use the denote-project-notes package243362
+Node: Use the denote-regexp package244061
+Node: Use the denote-sections package245265
+Node: Use the denote-wordcloud package245818
+Node: Use the denote-lint package246557
+Node: Use the denote-paperless package247158
+Node: Extending Denote248093
+Node: Find a file in the denote-directory249441
+Node: Define a custom file type to automatically encrypt new notes252587
+Node: Access the data of the latest note255268
+Node: Create a new note in any directory256106
+Node: Find empty notes and put them in a Dired buffer257230
+Node: Automatically rename the note after saving it263122
+Node: Narrow the list of files in Dired264389
+Node: Use dired-virtual-mode for arbitrary file listings266728
+Node: Use Embark to collect minibuffer candidates270828
+Node: Search file contents272127
+Node: Bookmark the directory with the notes273940
+Node: Treat your notes as a project275298
+Node: Use the tree-based file prompt for select commands276788
+Node: Rename files with Denote in the Image Dired thumbnails buffer278835
+Node: Rename files with Denote using dired-preview282354
+Node: Avoid duplicate identifiers when exporting Denote notes285006
+Node: Export Denote notes with Org Mode286324
+Ref: Manually configure Org export286965
+Ref: Automatically store Org exports in another folder287901
+Ref: Org Mode Publishing290473
+Node: Export Denote notes with Markdown291088
+Node: Set up your workflow for daily or weekly meeting notes291757
+Node: For developers or advanced users295590
+Node: Abstractions for a cache or database297355
+Node: Common building blocks for developers or advanced users301545
+Node: Predefined note values for developers or advanced users308299
+Node: File path interface for developers or advanced users311079
+Node: Data retrieval interface for developers or advanced users314482
+Node: Prompt interface for developers or advanced users318350
+Node: Front matter interface for developers or advanced users324011
+Node: Link interface for developers or advanced users331594
+Node: Xref interface for developers or advanced users334689
+Node: Renaming files interface for developers or advanced users335664
+Node: Troubleshoot Denote in a pristine environment338676
+Node: Contributing340351
+Node: Wishlist of what we can do to extend Denote343361
+Node: Publications about Denote345236
+Node: Alternatives to Denote348020
+Node: Alternative implementations and further reading352612
+Node: Frequently Asked Questions354346
+Node: Why develop Denote when PACKAGE already exists?355439
+Node: Why not rely exclusively on Org?357353
+Node: Why care about Unix tools when you use Emacs?359049
+Node: Why many small files instead of few large ones?360384
+Node: Does Denote perform well at scale?362316
+Node: I add TODOs to my notes; will many files slow down the Org agenda?363442
+Node: I want to sort by last modified in Dired why won't Denote let me?365410
+Node: How do you handle the last modified case?366532
+Node: Why are some Org links opening outside Emacs?368093
+Node: Speed up backlinks' or query links' buffer creation?369961
+Node: Why do I get ``Search failed with status 1'' when I search for backlinks?371337
+Node: Why do I get a double #+title in Doom Emacs?372398
+Node: Acknowledgements373119
+Node: GNU Free Documentation License376882
+Node: Indices402039
+Node: Function index402212
+Node: Variable index427473
+Node: Concept index440823
 
 End Tag Table
 
