@@ -1,2 +1,2 @@
 ;; Generated package description from denote.el  -*- mode: lisp-data; no-byte-compile: t; lexical-binding:t -*-
-(define-package "denote" "4.3.1.0.20261222.12" "Simple notes with an efficient file-naming scheme" '((emacs "28.1")) :commit "be94a5199959ac17e098c541b68685df14d2ea7d" :authors '(("Protesilaos" . "info@protesilaos.com")) :maintainer '("Protesilaos" . "info@protesilaos.com") :url "https://github.com/protesilaos/denote")
+(define-package "denote" "4.3.1.0.20261224.14" "Simple notes with an efficient file-naming scheme" '((emacs "28.1")) :commit "3b37d79622103a9ba9be1d4e65470bde29a87d2b" :authors '(("Protesilaos" . "info@protesilaos.com")) :maintainer '("Protesilaos" . "info@protesilaos.com") :url "https://github.com/protesilaos/denote")
